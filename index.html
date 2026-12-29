@@ -1,1 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eduardo Javier Mora González | EMK - Estamos Mejorando Kanasín 24/7</title>
+  <style>
+    :root { --azul:#0b2c52; --verde:#8cc63f; --verde-osc:#73a82f; --fondo:#f2f4f7; --texto:#1e293b; --blanco:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--fondo); color:var(--texto); line-height:1.55; }
+    a { text-decoration:none; color:inherit; }
 
+    header { background:var(--azul); color:var(--blanco); border-bottom:1px solid rgba(255,255,255,.15); position:sticky; top:0; z-index:100; }
+    .nav-wrap { max-width:1140px; margin:auto; padding:10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem; }
+    .brand img { width:44px; height:44px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; }
+    .brand small { display:block; color:var(--verde); font-size:.72rem; text-transform:uppercase; }
+    nav { display:flex; flex-wrap:wrap; gap:14px; font-size:.86rem; }
+    nav a:hover { color:var(--verde); }
+
+    .hero { background:var(--azul); color:var(--blanco); padding:34px 20px 46px; }
+    .hero-in { max-width:1140px; margin:auto; }
+    .hero-logo { text-align:center; margin-bottom:10px; }
+    .hero-logo img { width:110px; height:110px; border-radius:50%; object-fit:cover; background:#fff; padding:4px; border:3px solid var(--verde); }
+    .hero h1 { text-align:center; font-size:1.7rem; font-weight:800; }
+    .slogan { text-align:center; color:var(--verde); font-weight:700; font-size:1rem; margin:4px 0 26px; }
+
+    .hero-grid { display:grid; grid-template-columns:220px 1fr; gap:28px; align-items:start; }
+    .perfil { text-align:center; }
+    .perfil img { width:190px; height:220px; object-fit:cover; border:3px solid var(--blanco); border-radius:6px; background:#1e4976; }
+    .perfil .rol { color:var(--verde); font-size:.78rem; font-weight:700; text-transform:uppercase; margin-top:8px; }
+    .perfil .nom { font-weight:700; font-size:1rem; }
+    .perfil .sub { font-size:.8rem; color:#cbd5e1; }
+
+    .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .col h3 { color:var(--verde); font-size:.93rem; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:4px; margin-bottom:8px; }
+    .col ul { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:.86rem; }
+    .col a:hover { color:var(--verde); text-decoration:underline; }
+
+    .buscador { max-width:540px; margin:26px auto 10px; display:flex; background:#fff; border-radius:999px; padding:3px; }
+    .buscador input { flex:1; border:none; padding:9px 16px; outline:none; font-size:.88rem; border-radius:999px; }
+    .buscador button { background:var(--verde); color:var(--azul); border:none; padding:9px 20px; border-radius:999px; font-weight:700; cursor:pointer; }
+    .redes { text-align:center; font-size:.85rem; color:#cbd5e1; margin-top:8px; }
+    .redes a:hover { color:var(--verde); }
+
+    main { max-width:1100px; margin:24px auto; padding:0 20px; display:flex; flex-direction:column; gap:24px; }
+    .centro { text-align:center; }
+    .btn { display:inline-block; background:var(--verde); color:#fff; font-weight:700; padding:10px 24px; border-radius:999px; font-size:.88rem; }
+    .btn:hover { background:var(--verde-osc); }
+
+    .card { background:#fff; border-radius:8px; padding:26px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+    .card h2 { text-align:center; color:var(--azul); font-size:1.45rem; margin-bottom:6px; }
+    .subtitulo { text-align:center; color:#64748b; font-size:.9rem; margin-bottom:20px; }
+
+    .bio-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:center; }
+    .video-box { background:#0f172a; border-radius:8px; overflow:hidden; border:2px solid var(--azul); aspect-ratio:16/9; }
+    .video-box video { width:100%; height:100%; object-fit:cover; }
+    .bio-txt h3 { color:var(--azul); margin-bottom:8px; }
+    .bio-txt p { margin-bottom:10px; font-size:.93rem; color:#334155; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .badge { background:#eef7e1; color:#3f6212; border:1px solid var(--verde); padding:3px 11px; border-radius:999px; font-size:.78rem; font-weight:600; }
+
+    .legal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .legal-box { border:1px solid #cbd5e1; border-top:4px solid var(--azul); border-radius:6px; padding:18px; background:#f8fafc; }
+    .legal-box.v { border-top-color:var(--verde); }
+    .nivel { font-size:.74rem; font-weight:800; color:var(--verde-osc); text-transform:uppercase; }
+    .legal-box h3 { font-size:1rem; color:var(--azul); margin:5px 0 8px; }
+    .legal-box ul { padding-left:17px; font-size:.86rem; display:flex; flex-direction:column; gap:7px; }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .info-box { border:1.5px solid var(--verde); border-radius:8px; padding:20px; }
+    .info-box h3 { color:var(--azul); font-size:1.08rem; margin-bottom:8px; }
+    .info-box ul { padding-left:17px; font-size:.88rem; display:flex; flex-direction:column; gap:6px; }
+
+    .ejes { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .eje { border:1.5px solid var(--verde); border-radius:6px; padding:18px 12px; text-align:center; }
+    .eje:hover { background:#f4fbe8; }
+    .eje span { font-size:1.7rem; display:block; margin-bottom:6px; }
+    .eje strong { display:block; color:var(--azul); margin-bottom:5px; font-size:.95rem; }
+    .eje p { font-size:.82rem; color:#475569; }
+
+    .galeria { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .item { border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; background:#f8fafc; }
+    .item img, .item video { width:100%; height:190px; object-fit:cover; display:block; background:#cbd5e1; }
+    .item div { padding:10px; font-size:.84rem; }
+    .item strong { display:block; color:var(--azul); }
+
+    .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .pill { background:var(--verde); color:#fff; font-weight:700; padding:10px 20px; border-radius:999px; font-size:.88rem; }
+    .pill:hover { background:var(--verde-osc); }
+
+    footer { background:var(--azul); color:#fff; text-align:center; padding:30px 20px 20px; margin-top:26px; }
+    footer img { width:80px; height:80px; border-radius:50%; object-fit:cover; background:#fff; padding:3px; margin-bottom:8px; }
+    .ftag { background:var(--verde); color:var(--azul); display:inline-block; padding:3px 12px; font-weight:800; font-size:.8rem; margin:6px 0 10px; }
+    .fnota { max-width:760px; margin:8px auto 0; font-size:.76rem; color:#94a3b8; }
+    .fbot { background:var(--verde); color:var(--azul); font-weight:600; font-size:.82rem; padding:9px; text-align:center; }
+
+    @media(max-width:880px){
+      .hero-grid,.bio-grid,.legal-grid,.grid-2,.cols{ grid-template-columns:1fr; }
+      .ejes,.galeria{ grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:520px){
+      .ejes,.galeria{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <img src="FB_IMG_1785666310185.jpg" alt="Logo EMK" />
+      <div>EDUARDO JAVIER MORA GONZÁLEZ<small>EMK · Estamos Mejorando Kanasín 24/7</small></div>
+    </a>
+    <nav>
+      <a href="#biografia">Biografía</a>
+      <a href="#marco-legal">Marco Legal</a>
+      <a href="#comites">Comités Vecinales</a>
+      <a href="#gestiones">Gestiones</a>
+      <a href="#galeria">Fotos y Videos</a>
+      <a href="#contacto">Comunícate</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-logo"><img src="FB_IMG_1785666310185.jpg" alt="Emblema EMK" /></div>
+    <h1>EMK · Estamos Mejorando Kanasín 24/7</h1>
+    <div class="slogan">Plataforma de Participación Ciudadana y Organización Vecinal</div>
+
+    <div class="hero-grid">
+      <div class="perfil">
+        <img src="FB_IMG_1784779212629.jpg" alt="Eduardo Javier Mora González" />
+        <div class="rol">Promotor Ciudadano</div>
+        <div class="nom">Eduardo Javier Mora González</div>
+        <div class="sub">Kanasín, Yucatán · Proyecto a 3 años</div>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <h3>Identidad y Trayectoria</h3>
+          <ul>
+            <li><a href="#biografia">Biografía de Eduardo Javier Mora González</a></li>
+            <li><a href="#biografia">Video de Presentación EMK</a></li>
+            <li><a href="#gestiones">Iniciativas Ciudadanas en Kanasín</a></li>
+            <li><a href="#gestiones">Bitácora de Gestiones Sociales 24/7</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Sustento Legal y Democrático</h3>
+          <ul>
+            <li><a href="#marco-legal">Nivel Municipal (Ley de Gobierno Yucatán)</a></li>
+            <li><a href="#marco-legal">Nivel Estatal (IEPAC y Participación)</a></li>
+            <li><a href="#marco-legal">Nivel Federal (CPEUM e INE / LGIPE)</a></li>
+            <li><a href="#comites">Proceso Ordinario Democrático</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Organización y Multimedia</h3>
+          <ul>
+            <li><a href="#comites">Comités de Colonias Vecinales Kanasín</a></li>
+            <li><a href="#comites">Cabildo Abierto y Consulta Vecinal</a></li>
+            <li><a href="#galeria">Galería Fotográfica de Recorridos</a></li>
+            <li><a href="#galeria">Videoteca Ciudadana EMK</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <form class="buscador" action="#contacto">
