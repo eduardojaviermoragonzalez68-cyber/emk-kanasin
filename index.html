@@ -4,113 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Javier Mora González | EMK - Estamos Mejorando Kanasín 24/7</title>
-  <style>
-    :root { --azul:#0b2c52; --verde:#8cc63f; --verde-osc:#73a82f; --fondo:#f2f4f7; --texto:#1e293b; --blanco:#ffffff; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
-    html { scroll-behavior:smooth; }
-    body { background:var(--fondo); color:var(--texto); line-height:1.55; }
-    a { text-decoration:none; color:inherit; }
-
-    header { background:var(--azul); color:var(--blanco); border-bottom:1px solid rgba(255,255,255,.15); position:sticky; top:0; z-index:100; }
-    .nav-wrap { max-width:1160px; margin:auto; padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
-    .brand { display:flex; align-items:center; gap:14px; font-weight:800; font-size:1.15rem; }
-    .brand img { width:82px; height:82px; border-radius:50%; object-fit:cover; background:#fff; padding:3px; border:3px solid var(--verde); flex-shrink:0; }
-    .brand small { display:block; color:var(--verde); font-size:.8rem; text-transform:uppercase; margin-top:2px; }
-    nav { display:flex; flex-wrap:wrap; gap:15px; font-size:.88rem; font-weight:600; }
-    nav a:hover { color:var(--verde); }
-
-    .hero { background:var(--azul); color:var(--blanco); padding:34px 20px 46px; }
-    .hero-in { max-width:1160px; margin:auto; }
-    .hero h1 { text-align:center; font-size:1.75rem; font-weight:800; }
-    .slogan { text-align:center; color:var(--verde); font-weight:700; font-size:1.02rem; margin:4px 0 28px; }
-
-    .hero-grid { display:grid; grid-template-columns:225px 1fr; gap:30px; align-items:start; }
-    .perfil { text-align:center; }
-    .perfil img { width:195px; height:230px; object-fit:cover; border:3px solid var(--blanco); border-radius:6px; background:#1e4976; display:block; margin:auto; }
-    .perfil .rol { color:var(--verde); font-size:.78rem; font-weight:700; text-transform:uppercase; margin-top:10px; }
-    .perfil .nom { font-weight:700; font-size:1rem; margin-top:2px; }
-    .perfil .sub { font-size:.82rem; color:#cbd5e1; margin-top:2px; }
-
-    .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .col h3 { color:var(--verde); font-size:.95rem; border-bottom:1px solid rgba(255,255,255,.22); padding-bottom:5px; margin-bottom:10px; }
-    .col ul { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:.88rem; }
-    .col a:hover { color:var(--verde); text-decoration:underline; }
-
-    .buscador { max-width:580px; margin:28px auto 12px; display:flex; background:#fff; border-radius:999px; padding:3px; }
-    .buscador input { flex:1; border:none; padding:10px 18px; outline:none; font-size:.9rem; border-radius:999px; color:var(--texto); }
-    .buscador button { background:var(--verde); color:var(--azul); border:none; padding:10px 22px; border-radius:999px; font-weight:700; cursor:pointer; }
-    .redes { text-align:center; font-size:.86rem; color:#cbd5e1; margin-top:10px; }
-    .redes a:hover { color:var(--verde); }
-
-    main { max-width:1100px; margin:26px auto; padding:0 20px; display:flex; flex-direction:column; gap:26px; }
-    .centro { text-align:center; }
-    .btn { display:inline-block; background:var(--verde); color:#fff; font-weight:700; padding:10px 24px; border-radius:999px; font-size:.88rem; border:none; cursor:pointer; }
-    .btn:hover { background:var(--verde-osc); }
-
-    .card { background:#fff; border-radius:8px; padding:28px; box-shadow:0 2px 10px rgba(0,0,0,.05); scroll-margin-top:110px; }
-    .card h2 { text-align:center; color:var(--azul); font-size:1.5rem; margin-bottom:6px; }
-    .subtitulo { text-align:center; color:#64748b; font-size:.92rem; margin-bottom:22px; }
-
-    .bio-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:24px; align-items:center; }
-    .video-box { background:#0f172a; border-radius:8px; overflow:hidden; border:2px solid var(--azul); aspect-ratio:16/9; }
-    .video-box video { width:100%; height:100%; object-fit:cover; }
-    .bio-txt h3 { color:var(--azul); font-size:1.2rem; margin-bottom:10px; }
-    .bio-txt p { margin-bottom:10px; font-size:.94rem; color:#334155; }
-    .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .badge { background:#eef7e1; color:#3f6212; border:1px solid var(--verde); padding:4px 12px; border-radius:999px; font-size:.8rem; font-weight:600; }
-
-    .legal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .legal-box { border:1px solid #cbd5e1; border-top:4px solid var(--azul); border-radius:6px; padding:18px; background:#f8fafc; }
-    .legal-box.v { border-top-color:var(--verde); }
-    .nivel { font-size:.75rem; font-weight:800; color:var(--verde-osc); text-transform:uppercase; }
-    .legal-box h3 { font-size:1.02rem; color:var(--azul); margin:5px 0 9px; }
-    .legal-box ul { padding-left:18px; font-size:.87rem; display:flex; flex-direction:column; gap:7px; }
-
-    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
-    .info-box { border:1.5px solid var(--verde); border-radius:8px; padding:20px; }
-    .info-box h3 { color:var(--azul); font-size:1.1rem; margin-bottom:10px; }
-    .info-box ul { padding-left:18px; font-size:.89rem; display:flex; flex-direction:column; gap:7px; }
-
-    .ejes { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
-    .eje { border:1.5px solid var(--verde); border-radius:6px; padding:20px 14px; text-align:center; }
-    .eje:hover { background:#f4fbe8; }
-    .eje span { font-size:1.8rem; display:block; margin-bottom:7px; }
-    .eje strong { display:block; color:var(--azul); margin-bottom:5px; font-size:.96rem; }
-    .eje p { font-size:.83rem; color:#475569; }
-
-    .uploader-box { background:#f8fafc; border:1.5px dashed var(--verde); border-radius:8px; padding:18px; margin-bottom:22px; text-align:center; }
-    .uploader-box h3 { color:var(--azul); font-size:1.05rem; margin-bottom:4px; }
-    .uploader-box p { font-size:.86rem; color:#475569; margin-bottom:12px; }
-    .uploader-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; align-items:center; }
-    .uploader-controls input[type="text"] { padding:9px 14px; border:1px solid #cbd5e1; border-radius:6px; min-width:250px; font-size:.88rem; }
-
-    .galeria { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .item { border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; background:#f8fafc; display:flex; flex-direction:column; }
-    .item img, .item video, .item iframe { width:100%; height:210px; object-fit:cover; display:block; background:#cbd5e1; border:none; }
-    .item div { padding:12px; font-size:.85rem; }
-    .item strong { display:block; color:var(--azul); margin-bottom:3px; }
-    .pdf-icon { height:210px; background:var(--azul); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800; }
-    .pdf-link { display:inline-block; margin-top:6px; color:#1d4ed8; font-weight:700; }
-
-    .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
-    .pill { background:var(--verde); color:#fff; font-weight:700; padding:11px 22px; border-radius:999px; font-size:.9rem; }
-    .pill:hover { background:var(--verde-osc); }
-
-    footer { background:var(--azul); color:#fff; text-align:center; padding:32px 20px 22px; margin-top:28px; }
-    footer img { width:84px; height:84px; border-radius:50%; object-fit:cover; background:#fff; padding:3px; margin-bottom:8px; border:2px solid var(--verde); }
-    .ftag { background:var(--verde); color:var(--azul); display:inline-block; padding:3px 14px; font-weight:800; font-size:.82rem; margin:6px 0 10px; }
-    .fnota { max-width:780px; margin:10px auto 0; font-size:.77rem; color:#94a3b8; }
-    .fbot { background:var(--verde); color:var(--azul); font-weight:600; font-size:.84rem; padding:10px; text-align:center; }
-
-    @media(max-width:880px){
-      .hero-grid,.bio-grid,.legal-grid,.grid-2,.cols{ grid-template-columns:1fr; }
-      .ejes,.galeria{ grid-template-columns:repeat(2,1fr); }
-    }
-    @media(max-width:520px){
-      .ejes,.galeria{ grid-template-columns:1fr; }
-      .brand img{ width:64px; height:64px; }
-    }
-  </style>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
 
@@ -155,4 +49,188 @@
           </ul>
         </div>
         <div class="col">
+          <h3>Sustento Legal y Democrático</h3>
+          <ul>
+            <li><a href="#marco-legal">Nivel Municipal (Ley de Gobierno Yucatán)</a></li>
+            <li><a href="#marco-legal">Nivel Estatal (IEPAC y Participación)</a></li>
+            <li><a href="#marco-legal">Nivel Federal (CPEUM e INE / LGIPE)</a></li>
+            <li><a href="#comites">Proceso Ordinario Democrático</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Organización y Multimedia</h3>
+          <ul>
+            <li><a href="#comites">Comités de Colonias Vecinales Kanasín</a></li>
+            <li><a href="#comites">Cabildo Abierto y Consulta Vecinal</a></li>
+            <li><a href="#multimedia">Galería de Fotos y Videos EMK</a></li>
+            <li><a href="#multimedia">Documentos, Oficios y PDF</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <form class="buscador" id="formBusqueda">
+      <input type="text" id="inputBusqueda" placeholder="Escribe tu colonia de Kanasín o tema (ej. Cabildo, Comités, Agua)..." />
+      <button type="submit">Buscar / Participar</button>
+    </form>
+
+    <div class="redes">
+      <a href="#contacto">Facebook</a> · <a href="#contacto">X (Twitter)</a> · <a href="#contacto">Instagram</a> · <a href="#contacto">YouTube</a> · <a href="#contacto">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="centro"><a href="#biografia" class="btn">Conoce a Eduardo Mora y el proyecto EMK</a></div>
+
+  <section class="card" id="biografia">
+    <h2>Biografía y Video de Presentación</h2>
+    <p class="subtitulo">Compromiso permanente con las colonias, fraccionamientos y comisarías de Kanasín rumbo a los próximos 3 años</p>
+    <div class="bio-grid">
+      <div class="video-box">
+        <video controls poster="FB_IMG_1784779212629.jpg" id="videoPrincipal">
+          <source src="video-presentacion.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="bio-txt">
+        <h3>Eduardo Javier Mora González</h3>
+        <p>Ciudadano comprometido con el desarrollo de <strong>Kanasín, Yucatán</strong>, impulsor de la organización vecinal y del trabajo comunitario constante bajo el lema <strong>EMK: Estamos Mejorando Kanasín 24/7</strong>.</p>
+        <p>Esta plataforma nace como un puente abierto de <strong>participación ciudadana</strong> para escuchar a las familias, documentar necesidades reales en cada colonia y comisaría, gestionar soluciones ante las autoridades competentes y construir una visión sólida para transformar Kanasín en los próximos 3 años dentro del marco legal y democrático.</p>
+        <div class="badges">
+          <span class="badge">Orgullo de Kanasín</span>
+          <span class="badge">Trabajo Vecinal 24/7</span>
+          <span class="badge">Transparencia Ciudadana</span>
+          <span class="badge">Democracia Participativa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+ <section class="card" id="marco-legal">
+    <h2>Marco Legal: Tres Niveles de Gobierno y Democracia</h2>
+    <p class="subtitulo">Fundamento constitucional, electoral y de participación ciudadana que respalda nuestra organización vecinal</p>
+    <div class="legal-grid">
+      <div class="legal-box v">
+        <div class="nivel">1. Nivel Municipal (Kanasín, Yucatán)</div>
+        <h3>Ley de Gobierno de los Municipios del Estado de Yucatán</h3>
+        <ul>
+          <li><strong>Art. 75:</strong> Define la participación ciudadana como el ejercicio social, voluntario, individual o colectivo para opinar sobre asuntos públicos.</li>
+          <li><strong>Art. 76:</strong> Establece como medios de participación municipal el <em>Referéndum, Plebiscito e Iniciativa Popular</em>.</li>
+          <li><strong>Órganos Auxiliares y Cabildo Abierto:</strong> Regula consejos consultivos, comités vecinales y sesiones de Cabildo Abierto con voz ciudadana.</li>
+        </ul>
+      </div>
+      <div class="legal-box">
+        <div class="nivel">2. Nivel Estatal (IEPAC Yucatán)</div>
+        <h3>LIPEEY y Ley de Participación Ciudadana de Yucatán</h3>
+        <ul>
+          <li><strong>LIPEEY (Libros I al IV):</strong> Regula la integración de Ayuntamientos, Diputaciones y Gubernatura y el <strong>Proceso Electoral Ordinario</strong> del <strong>IEPAC</strong>.</li>
+          <li><strong>Candidaturas y Asociación (Libro II LIPEEY):</strong> Garantiza el derecho ciudadano a asociarse y participar en asuntos públicos estatales.</li>
+          <li><strong>Ley de Participación Ciudadana (Arts. 3, 19, 50 y 62):</strong> Regula Plebiscito, Referéndum, Iniciativa Popular y Cabildo Abierto ante el IEPAC.</li>
+        </ul>
+      </div>
+      <div class="legal-box v">
+        <div class="nivel">3. Nivel Federal (CPEUM e INE)</div>
+        <h3>Constitución Federal y LGIPE (INE)</h3>
+        <ul>
+          <li><strong>Arts. 8°, 9° y 35 CPEUM:</strong> Derecho de petición, libre asociación pacífica y derecho a votar, ser votado e iniciar leyes.</li>
+          <li><strong>Art. 41 CPEUM:</strong> Renovación periódica de poderes mediante elecciones libres y función estatal del <strong>INE</strong>.</li>
+          <li><strong>Art. 208 LGIPE (Proceso Ordinario):</strong> Etapas: <em>1) Preparación, 2) Jornada electoral (primer domingo de junio), 3) Resultados y validez, y 4) Dictamen</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="comites">
+    <h2>Comités de Colonias Vecinales y Proceso Ordinario</h2>
+    <p class="subtitulo">Organización territorial en colonias, fraccionamientos y comisarías de Kanasín, Yucatán</p>
+    <div class="grid-2">
+      <div class="info-box">
+        <h3>🏘️ Comités de Colonias Vecinales en Yucatán</h3>
+        <ul>
+          <li><strong>Base Comunitaria:</strong> Vecinas y vecinos organizados por calle, colonia o comisaría de Kanasín para diagnosticar necesidades (alumbrado, bacheo, agua, parques y seguridad).</li>
+          <li><strong>Gestión Formal:</strong> Solicitudes fundamentadas en el <strong>Art. 8° Constitucional</strong> y en la <strong>Ley de Gobierno de los Municipios de Yucatán</strong>.</li>
+          <li><strong>Contraloría Social:</strong> Vigilancia ciudadana para que las obras y servicios públicos se ejecuten con transparencia.</li>
+          <li><strong>Red de Enlaces EMK 24/7:</strong> Representantes vecinales para dar seguimiento puntual a cada acuerdo.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>🗳️ Etapas del Proceso Ordinario Democrático</h3>
+        <ul>
+          <li><strong>1. Construcción Ciudadana (Años 1 y 2):</strong> Diagnóstico territorial en Kanasín, comités vecinales, gestiones 24/7 y foros comunitarios.</li>
+          <li><strong>2. Preparación de la Elección (Art. 208 LGIPE / LIPEEY):</strong> Instalación de consejos del INE e IEPAC, procesos internos y registro legal de aspirantes.</li>
+          <li><strong>3. Jornada Electoral:</strong> Primer domingo de junio mediante sufragio universal, libre, secreto y directo.</li>
+          <li><strong>4. Cómputos y Validez:</strong> Conteo oficial de votos, constancias de mayoría y resolución de impugnaciones.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="gestiones">
+    <h2>Gestiones e Iniciativas Ciudadanas EMK</h2>
+    <p class="subtitulo">Ejes de acción permanente 24/7 en beneficio de las familias de Kanasín</p>
+    <div class="ejes">
+      <div class="eje"><span>💡</span><strong>Servicios Públicos Dignos</strong><p>Gestión vecinal para luminarias, pavimentación, limpieza y parques en Kanasín.</p></div>
+      <div class="eje"><span>📜</span><strong>Iniciativas en Cabildo Abierto</strong><p>Propuestas ciudadanas elaboradas con vecinos para presentar en Cabildo Abierto.</p></div>
+      <div class="eje"><span>🤝</span><strong>Asesoría y Gestión Social</strong><p>Acompañamiento para trámites, programas sociales, salud y orientación básica.</p></div>
+      <div class="eje"><span>🌱</span><strong>Juventud, Deporte y Cultura</strong><p>Recuperación de canchas, torneos comunitarios, emprendimiento e identidad yucateca.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="multimedia">
+    <h2>Centro Multimedia: Fotos, Videos y Documentos PDF</h2>
+    <p class="subtitulo">Evidencia de recorridos, oficios de gestión ciudadana y cargador interactivo de archivos</p>
+
+    <div class="uploader-box">
+      <h3>📤 Cargar y Visualizar Foto, Video o Documento PDF</h3>
+      <p>Selecciona cualquier archivo desde tu celular o computadora para previsualizarlo en el portal:</p>
+      <div class="uploader-controls">
+        <input type="file" id="archivoInput" accept="image/*,video/*,application/pdf" />
+        <input type="text" id="tituloArchivo" placeholder="Título del recorrido, video u oficio PDF..." />
+        <button type="button" class="btn" id="btnAgregarMedia">Agregar a la Galería</button>
+      </div>
+    </div>
+
+    <div class="galeria" id="contenedorGaleria">
+      <div class="item">
+        <img src="FB_IMG_1784779212629.jpg" alt="Eduardo Javier Mora González" />
+        <div><strong>Eduardo Javier Mora González</strong><span>Cercanía y diálogo directo con las familias de Kanasín.</span></div>
+      </div>
+      <div class="item">
+        <img src="FB_IMG_1785666310185.jpg" alt="Movimiento EMK Kanasín 24/7" />
+        <div><strong>Movimiento EMK 24/7</strong><span>Organización comunitaria y rescate de espacios públicos en Kanasín.</span></div>
+      </div>
+      <div class="item">
+        <div class="pdf-icon">📄 PDF</div>
+        <div>
+          <strong>Formato Base: Acta de Comité Vecinal</strong>
+          <span>Documento modelo para registro de comités y peticiones en Kanasín.</span>
+          <a href="#contacto" class="pdf-link">Solicitar formato PDF →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="contacto">
+    <h2>Comunícate y Súmate a EMK 24/7</h2>
+    <p class="subtitulo">Registra tu comité vecinal, envía una gestión o agenda una visita de Eduardo Javier Mora González a tu colonia</p>
+    <div class="pills">
+      <a href="#" class="pill">📱 WhatsApp Ciudadano 24/7</a>
+      <a href="#" class="pill">✉️ Buzón de Iniciativas</a>
+      <a href="#" class="pill">🏘️ Registra tu Comité Vecinal</a>
+      <a href="#multimedia" class="pill">📄 Sube tu Reporte o PDF</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="FB_IMG_1785666310185.jpg" alt="Logo EMK" />
+  <div style="font-size:1.2rem;font-weight:800;">EDUARDO JAVIER MORA GONZÁLEZ</div>
+  <div class="ftag">EMK · ESTAMOS MEJORANDO KANASÍN 24/7</div>
+  <div style="font-size:.86rem;color:#cbd5e1;">Kanasín, Yucatán, México · Plataforma de Participación Ciudadana</div>
+  <p class="fnota">Aviso de Cumplimiento Normativo: Este sitio web es una plataforma estrictamente informativa, de vinculación social y fomento a la participación ciudadana amparada en los artículos 6°, 8°, 9° y 35 de la Constitución Política de los Estados Unidos Mexicanos y la Ley de Participación Ciudadana del Estado de Yucatán. No constituye propaganda electoral ni llamado al voto.</p>
+</footer>
+<div class="fbot">Aviso de Privacidad · Marco Legal · Comités Vecinales · Contacto Directo EMK 24/7</div>
+
 <script src="app.js"></script>
+</body>
+</html>
+  
